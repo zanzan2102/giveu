@@ -864,7 +864,7 @@
         id: 's0',
         title: 'Có đôi điều',
         artist: 'Shiki (Lặng EP)',
-        logo: 'assets/logo.png',
+        logo: 'logo.png',
         builtinTune: 'codoidieu',
         audioUrl: null,
       },
@@ -914,8 +914,8 @@
           if (!s0) {
             parsed.songs.unshift(clone(DEFAULT_DATA.songs[0]));
             parsed.currentSongIndex = 0;
-          } else if (typeof s0.logo === 'string' && s0.logo.startsWith('data:image/svg+xml')) {
-            s0.logo = 'assets/logo.png';
+          } else if (typeof s0.logo === 'string' && (s0.logo.startsWith('data:image/svg+xml') || s0.logo === 'assets/logo.png')) {
+            s0.logo = 'logo.png';
           }
           return parsed;
         }
